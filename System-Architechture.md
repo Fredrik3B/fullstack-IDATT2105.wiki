@@ -2,6 +2,24 @@
 
 This page describes how the main parts of the system work together at a high level.
 
+```mermaid
+flowchart LR
+
+    U[User]
+    F[Frontend<br/>Vue 3 + Vite]
+    B[Backend API<br/>Spring Boot]
+    D[(MySQL Database)]
+    S[Swagger / OpenAPI]
+    W[Live Website<br/>internkontroll.site]
+
+    U --> F
+    F -->|HTTP / JSON| B
+    B --> D
+    B --> S
+    W --> F
+
+```
+
 
 ## Overview
 
