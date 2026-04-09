@@ -79,14 +79,14 @@ This helps verify business rules, API behavior, persistence logic, and authentic
 ### Frontend Unit Tests
 
 ```
-cd frontend/restaurantapp-frontend
+cd frontend
 npm run test:unit
 ```
 
 ### Frontend End-to-End Tests
 
 ```
-cd frontend/restaurantapp-frontend
+cd frontend
 npm run test:e2e
 ```
 
@@ -137,13 +137,13 @@ The frontend uses Vitest with coverage support.
 To generate the frontend coverage report, run:
 
 ```
-cd frontend/restaurantapp-frontend
+cd frontend
 npx vitest run –coverage
 ```
 
 After the tests finish, the coverage report is generated at:
 ```
-frontend/restaurantapp-frontend/coverage/index.html
+frontend/coverage/index.html
 ```
 
 
