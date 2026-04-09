@@ -97,14 +97,6 @@ cd backend
 ./mvnw test
 ```
 
-## Summary
-
-The project uses a combination of frontend and backend testing to verify both isolated logic and complete user workflows.
-
-- **Frontend:** Vitest and Cypress  
-- **Backend:** JUnit, Mockito, and Spring testing tools  
-
-Together, these tests help maintain reliability, improve confidence during development, and reduce the risk of regressions.
 
 # Test Coverage
 
@@ -148,3 +140,19 @@ To generate the frontend coverage report, run:
 cd frontend/restaurantapp-frontend
 npx vitest run –coverage
 ```
+
+After the tests finish, the coverage report is generated at:
+```
+frontend/restaurantapp-frontend/coverage/index.html
+```
+
+
+## Summary
+
+The project uses a combination of frontend and backend testing to verify both isolated logic and complete user workflows.
+
+- **Frontend:** Vitest and Cypress  
+- **Backend:** JUnit, Mockito, and Spring testing tools  
+
+Together, these tests help maintain reliability, improve confidence during development, and reduce the risk of regressions.
+
