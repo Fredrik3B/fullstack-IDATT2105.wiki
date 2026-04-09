@@ -29,7 +29,7 @@ The application is designed to make restaurant operations easier to manage and d
 
 ## Repository Structure
 
-- `frontend/restaurantapp-frontend` contains the Vue frontend
+- `frontend` contains the Vue frontend
 - `backend` contains the Spring Boot backend
 - `compose.yaml` contains local database setup
 
