@@ -52,10 +52,3 @@ The application is designed to make restaurant operations easier to manage and d
 - Known Limitations And Future Improvements
 
 
-## Recommended Reading Order
-
-If you are new to the project, start here:
-
-1. Project Structure
-2. Running The Project
-
