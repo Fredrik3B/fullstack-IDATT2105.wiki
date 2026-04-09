@@ -2,7 +2,6 @@
 
 This page explains how users are authenticated and how access to different parts of the system is controlled.
 
-
 ## Overview
 
 The system uses authentication to verify who a user is and authorization to determine what that user is allowed to do.
@@ -16,6 +15,35 @@ This allows the system to:
 - Protect backend endpoints  
 - Control access to administrative and organization-specific features  
 - Keep user sessions secure across requests  
+
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Frontend
+    participant Backend
+    participant Database
+
+    User->>Frontend: Enter email and password
+    Frontend->>Backend: POST /api/auth/login
+    Backend->>Database: Validate user credentials
+    Database-->>Backend: User found / password valid
+    Backend-->>Frontend: Access token + refresh token
+    Frontend-->>User: Logged in
+
+    Frontend->>Backend: Request protected endpoint with Bearer token
+    Backend->>Backend: Validate JWT
+    Backend-->>Frontend: Protected data
+
+    Frontend->>Backend: POST /api/auth/refresh
+    Backend-->>Frontend: New access token
+
+    Frontend->>Frontend: Refresh fails
+    Frontend-->>User: Logged out
+
+```
+
+
 
 
 ## Authentication Flow
