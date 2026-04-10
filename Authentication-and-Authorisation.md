@@ -160,6 +160,31 @@ The backend is responsible for:
 
 This ensures that security decisions are enforced on the server side.
 
+## OWASP in the system
+**A01** Broken Access Control  
+All endpoints are secured with `@PreAuthorize` and role checks. No endpoint is accessible without authentication unless explicitly whitelisted in `SecurityConfig` (e.g. `/api/auth/login`, `/api/auth/register`). Multi-tenant isolation via `organizationId` on all queries ensures a user can never read or modify data belonging to another organization, even with a valid token.  
+
+**A02** Cryptographic Failures  
+Passwords are never stored in plaintext, `BCrypt` is used for hashing. The refresh token is stored as an HTTPOnly and Secure cookie, inaccessible to JavaScript. The JWT is signed with a secret key known only to the backend.  
+
+**A03** Injection
+All database communication goes through Spring JPA and Hibernate with parameterized queries. No raw SQL strings are built from user input, eliminating SQL injection. Input is validated with Jakarta Validation before it even reaches the service layer.
+
+**A05** Security Misconfiguration  
+CORS is explicitly configured in CorsConfig to only allow requests from known origins. Spring Security is configured to reject all non-whitelisted endpoints with 401/403. Swagger is available in dev but should be disabled in production.  
+
+**A06**: Vulnerable and Outdated Components  
+Spring Boot 4, Spring Security 7 and mostly the latest stable versions of all dependencies are used throughout the project.
+
+**A07**: Identification and Authentication Failures  
+JWT is validated on every single request in JwtAuthFilter. Expired tokens are rejected. Refresh token is rotated on use. Wrong credentials return a generic error message without revealing whether it is the email or password that is wrong. HTTPOnly cookie prevents token theft via XSS.
+
+**A08**: Software and Data Integrity Failures
+Input validation with @NotBlank, @NotNull, @Size and custom validators on all request DTOs. GlobalExceptionHandler catches validation errors and returns structured error messages in `ProblemDetail` format, no stack traces are exposed to the client.
+
+**A09**: Security Logging and Monitoring Failures
+Events are logged with SLF4J: login, organization operations, document uploads, deviation reports. Logs include `userId` and `organizationId` for traceability, but never passwords or tokens.
+
 ## Summary
 
 Authentication and authorization are central parts of the system.
